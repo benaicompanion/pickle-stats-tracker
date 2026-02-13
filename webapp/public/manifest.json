@@ -1,0 +1,9 @@
+{
+  "name": "Pickleball Stats Tracker",
+  "short_name": "PB Stats",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#16a34a",
+  "icons": []
+}
