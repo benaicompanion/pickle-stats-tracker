@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pickleball Stats Tracker - Complete Metrics Guide</title>
+<style>
+body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 900px; margin: 40px auto; padding: 0 20px; }
+h1 { color: #1a73e8; border-bottom: 3px solid #1a73e8; padding-bottom: 10px; }
+h2 { color: #34a853; margin-top: 30px; border-bottom: 2px solid #34a853; padding-bottom: 5px; }
+h3 { color: #ea4335; margin-top: 20px; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+th { background-color: #f8f9fa; font-weight: bold; }
+.definition { background-color: #e8f4fd; padding: 10px; border-left: 4px solid #1a73e8; margin: 10px 0; }
+.tip { background-color: #fef7e0; padding: 10px; border-left: 4px solid #fbbc04; margin: 10px 0; }
+.category { font-weight: bold; color: #5f6368; font-size: 0.9em; text-transform: uppercase; }
+code { background-color: #f8f9fa; padding: 2px 6px; border-radius: 3px; font-family: monospace; }
+</style>
+</head>
+<body>
+
+<h1>Pickleball Stats Tracker - Complete Metrics Guide</h1>
+
+<p><strong>Version 1.0 | February 2026</strong></p>
+
+<p>This guide explains every metric tracked by the Pickleball Stats Tracker system, including definitions, how to record each stat, and what it measures. Use this as a reference while tracking matches.</p>
+
+<h2>Table of Contents</h2>
+<ol>
+  <li><a href="#match-context">Match Context & Metadata</a></li>
+  <li><a href="#shot-types">Shot Types (22 Total)</a></li>
+  <li><a href="#shot-attributes">Shot Attributes</a></li>
+  <li><a href="#rally-tracking">Rally Tracking</a></li>
+  <li><a href="#outcomes">Shot & Rally Outcomes</a></li>
+  <li><a href="#recording-workflow">Recording Workflow</a></li>
+  <li><a href="#analytics">Derived Analytics</a></li>
+</ol>
+
+<hr>
+
+<h2 id="match-context">1. Match Context & Metadata</h2>
+
+<h3>Match Format</h3>
+<table>
+  <tr>
+    <th>Metric</th>
+    <th>Definition</th>
+    <th>How to Record</th>
+  </tr>
+  <tr>
+    <td><strong>Format</strong></td>
+    <td>Type of match being played</td>
+    <td>Select one: <code>singles_m</code>, <code>singles_f</code>, <code>doubles_m</code>, <code>doubles_f</code>, <code>doubles_mixed</code></td>
+  </tr>
+  <tr>
+    <td><strong>Games to Win</strong></td>
+    <td>Number of games required to win the match</td>
+    <td>Usually 2 (best of 3) or 3 (best of 5)</td>
+  </tr>
+  <tr>
+    <td><strong>Points per Game</strong></td>
+    <td>Target score for each game</td>
+    <td>Typically 11, 15, or 21</td>
+  </tr>
+  <tr>
+    <td><strong>Win by Two</strong></td>
+    <td>Whether the game requires a 2-point margin to win</td>
+    <td>True/False (usually True)</td>
+  </tr>
+</table>
+
+<h3>Player Information</h3>
+<table>
+  <tr>
+    <th>Metric</th>
+    <th>Definition</th>
+    <th>How to Record</th>
+  </tr>
+  <tr>
+    <td><strong>Player Name</strong></td>
+    <td>Full name of each player</td>
+    <td>Enter exactly as it appears on DUPR or tournament roster</td>
+  </tr>
+  <tr>
+    <td><strong>DUPR Rating</strong></td>
+    <td>Player's current DUPR rating</td>
+    <td>3 decimal places (e.g., 4.850, 5.127) - leave blank if unknown</td>
+  </tr>
+</table>
+
+<div class="tip">
+<strong>💡 Tip:</strong> Recording DUPR ratings helps validate match competitiveness and can be used for skill-level analysis later.
+</div>
+
+<hr>
+
+<h2 id="shot-types">2. Shot Types (22 Total)</h2>
+
+<p>Every shot in pickleball is categorized by its type. Below are all 22 shot types the system tracks, organized by category.</p>
+
+<h3>Starting Shots</h3>
+<table>
+  <tr>
+    <th>Shot Type</th>
+    <th>Definition</th>
+    <th>When to Record</th>
+  </tr>
+  <tr>
+    <td><strong>Serve</strong></td>
+    <td>The initial shot that starts the rally, hit underhand behind the baseline</td>
+    <td>Every rally's first shot (always shot #1)</td>
+  </tr>
+  <tr>
+    <td><strong>Return</strong></td>
+    <td>The shot hit by the receiving team immediately after the serve</td>
+    <td>Always shot #2 in every rally</td>
+  </tr>
+</table>
+
+<h3>Third Shot Options</h3>
+<table>
+  <tr>
+    <th>Shot Type</th>
+    <th>Definition</th>
+    <th>When to Record</th>
+  </tr>
+  <tr>
+    <td><strong>Third Shot Drop</strong></td>
+    <td>A soft, arcing shot from the baseline intended to land in the non-volley zone, giving the hitting team time to move forward</td>
+    <td>Shot #3, when the serving team hits a soft ball to the kitchen</td>
+  </tr>
+  <tr>
+    <td><strong>Third Shot Drive</strong></td>
+    <td>An aggressive, low, hard shot hit from the baseline on the third shot to apply pressure</td>
+    <td>Shot #3, when the serving team attacks with pace</td>
+  </tr>
+</table>
+
+<h3>Kitchen/Dinking</h3>
+<table>
+  <tr>
+    <th>Shot Type</th>
+    <th>Definition</th>
+    <th>When to Record</th>
+  </tr>
+  <tr>
+    <td><strong>Dink</strong></td>
+    <td>A soft shot hit from the non-volley zone, arcing just over the net and landing in the opponent's NVZ</td>
+    <td>Any soft, controlled shot hit from the kitchen line</td>
+  </tr>
+</table>
+
+<h3>Attack Shots</h3>
+<table>
+  <tr>
+    <th>Shot Type</th>
+    <th>Definition</th>
+    <th>When to Record</th>
+  </tr>
+  <tr>
+    <td><strong>Speed-Up</strong></td>
+    <td>A shot that intentionally increases the pace of the rally, transitioning from dinking to a faster exchange (firefight)</td>
+    <td>When a player attacks a dink or soft ball with pace to change the rally tempo</td>
+  </tr>
+  <tr>
+    <td><strong>Volley</strong></td>
+    <td>A shot hit out of the air before it bounces</td>
+    <td>Any time a ball is struck before it bounces (except overhead/erne/atp)</td>
+  </tr>
+  <tr>
+    <td><strong>Overhead</strong></td>
+    <td>A smash or put-away shot hit from above shoulder height, typically in response to a lob</td>
+    <td>When a player hits a high ball aggressively downward</td>
+  </tr>
+  <tr>
+    <td><strong>Roll</strong></td>
+    <td>A topspin shot that "rolls" over the net with forward spin, staying low and fast</td>
+    <td>When a player brushes up on the ball to create heavy topspin</td>
+  </tr>
+  <tr>
+    <td><strong>Flick</strong></td>
+    <td>A quick wrist-driven shot, often used to surprise opponents by attacking a dink</td>
+    <td>When a player uses a quick wrist snap to speed up a dink unexpectedly</td>
+  </tr>
+  <tr>
+    <td><strong>Punch Volley</strong></td>
+    <td>A firm, controlled volley hit with a short backswing, often used for put-aways at the net</td>
+    <td>When a player hits a compact, powerful volley from the kitchen line</td>
+  </tr>
+  <tr>
+    <td><strong>Counter</strong></td>
+    <td>An offensive response to an opponent's attack, redirecting their power</td>
+    <td>When a player attacks back immediately after defending an opponent's speed-up</td>
+  </tr>
+  <tr>
+    <td><strong>Poach</strong></td>
+    <td>A shot hit by a doubles player crossing into their partner's side to intercept the ball</td>
+    <td>When a player deliberately moves laterally to take a ball intended for their partner</td>
+  </tr>
+  <tr>
+    <td><strong>Drive</strong></td>
+    <td>A hard, flat shot hit with pace, typically from mid-court or baseline</td>
+    <td>When a player hits a low, hard ball with minimal arc</td>
+  </tr>
+  <tr>
+    <td><strong>Topspin Drive</strong></td>
+    <td>A drive shot hit with heavy topspin to keep it low and dip quickly</td>
+    <td>When a player brushes up on the ball during a drive to create forward rotation</td>
+  </tr>
+</table>
+
+<h3>Defense Shots</h3>
+<table>
+  <tr>
+    <th>Shot Type</th>
+    <th>Definition</th>
+    <th>When to Record</th>
+  </tr>
+  <tr>
+    <td><strong>Reset</strong></td>
+    <td>A defensive shot that slows down a fast rally (firefight) by dropping the ball softly back into the kitchen, regaining control</td>
+    <td>When a player transitions from a fast exchange back to a soft dinking rally</td>
+  </tr>
+  <tr>
+    <td><strong>Block</strong></td>
+    <td>A defensive shot where the paddle is held firm to deflect a hard shot back with minimal swing</td>
+    <td>When a player absorbs pace by holding their paddle still and redirecting the ball</td>
+  </tr>
+  <tr>
+    <td><strong>Slice</strong></td>
+    <td>A shot hit with backspin (underspin), causing the ball to stay low and potentially skid</td>
+    <td>When a player cuts under the ball to create backspin</td>
+  </tr>
+  <tr>
+    <td><strong>Lob</strong></td>
+    <td>A high, arcing shot hit deep over the opponent's head, forcing them back from the net</td>
+    <td>When a player intentionally hits a ball high and deep to push opponents off the kitchen line</td>
+  </tr>
+  <tr>
+    <td><strong>Backhand Roll</strong></td>
+    <td>A topspin roll shot hit with the backhand</td>
+    <td>When a player uses their backhand to roll the ball with topspin</td>
+  </tr>
+</table>
+
+<h3>Specialty Shots</h3>
+<table>
+  <tr>
+    <th>Shot Type</th>
+    <th>Definition</th>
+    <th>When to Record</th>
+  </tr>
+  <tr>
+    <td><strong>Erne</strong></td>
+    <td>A shot hit by a player who jumps from outside the court (beside the non-volley zone) to volley the ball before it crosses the plane of the net</td>
+    <td>When a player jumps around the outside of the NVZ to intercept a ball near the net post</td>
+  </tr>
+  <tr>
+    <td><strong>ATP (Around the Post)</strong></td>
+    <td>A shot hit around (rather than over) the net, typically when pulled wide</td>
+    <td>When the ball travels around the net post rather than over the net</td>
+  </tr>
+</table>
+
+<div class="tip">
+<strong>💡 Recording Tip:</strong> If you're unsure which shot type to choose, pick the closest match. For example, if a dink is hit with a bit more pace but not quite a speed-up, still mark it as a dink. Consistency matters more than perfection.
+</div>
+
+<hr>
+
+<h2 id="shot-attributes">3. Shot Attributes</h2>
+
+<p>Beyond shot type, every shot is recorded with additional attributes that provide deeper insight.</p>
+
+<h3>Hand (Required)</h3>
+<table>
+  <tr>
+    <th>Attribute</th>
+    <th>Definition</th>
+    <th>How to Record</th>
+  </tr>
+  <tr>
+    <td><strong>Forehand</strong></td>
+    <td>Shot hit with the dominant side of the paddle (palm facing the net)</td>
+    <td>Record when the player's palm is facing forward at contact</td>
+  </tr>
+  <tr>
+    <td><strong>Backhand</strong></td>
+    <td>Shot hit with the back of the hand facing the net</td>
+    <td>Record when the back of the hand is leading at contact</td>
+  </tr>
+  <tr>
+    <td><strong>Two-Handed</strong></td>
+    <td>Shot hit with both hands on the paddle</td>
+    <td>Record when the player uses both hands (rare in pickleball, more common in tennis)</td>
+  </tr>
+</table>
+
+<h3>Shot Placement (Optional)</h3>
+<table>
+  <tr>
+    <th>Attribute</th>
+    <th>Definition</th>
+    <th>How to Record</th>
+  </tr>
+  <tr>
+    <td><strong>Contact Zone</strong></td>
+    <td>Which zone (1-9 grid) the player was standing in when they hit the ball</td>
+    <td>Use the 9-zone court grid (1=back-left, 5=center, 9=front-right)</td>
+  </tr>
+  <tr>
+    <td><strong>Landing Zone</strong></td>
+    <td>Which zone (1-9 grid) the ball landed in on the opponent's side</td>
+    <td>Use the same 9-zone grid for where the ball landed</td>
+  </tr>
+</table>
+
+<div class="definition">
+<strong>9-Zone Court Grid:</strong><br>
+<pre>
+Opponent's Side:
+7 | 8 | 9   (front - kitchen line)
+4 | 5 | 6   (mid-court)
+1 | 2 | 3   (back - baseline)
+</pre>
+</div>
+
+<h3>Shot Characteristics (Optional but Valuable)</h3>
+<table>
+  <tr>
+    <th>Attribute</th>
+    <th>Definition</th>
+    <th>How to Record</th>
+  </tr>
+  <tr>
+    <td><strong>Shot Speed (mph)</strong></td>
+    <td>Speed of the ball at impact (requires radar/camera tech)</td>
+    <td>Enter decimal (e.g., 48.5) if available, otherwise leave blank</td>
+  </tr>
+  <tr>
+    <td><strong>Shot Spin</strong></td>
+    <td>Type of spin applied to the ball</td>
+    <td>Select: <code>topspin</code>, <code>backspin</code>, <code>slice</code>, or <code>flat</code></td>
+  </tr>
+  <tr>
+    <td><strong>Shot Height</strong></td>
+    <td>How high the ball traveled over the net</td>
+    <td>Select: <code>low</code> (barely clears), <code>medium</code> (1-2 feet), <code>high</code> (3+ feet)</td>
+  </tr>
+  <tr>
+    <td><strong>Shot Quality</strong></td>
+    <td>Subjective rating of shot execution</td>
+    <td>Rate 1-5: 1=poor execution, 3=average, 5=perfectly executed</td>
+  </tr>
+</table>
+
+<h3>Shot Context Flags</h3>
+<table>
+  <tr>
+    <th>Flag</th>
+    <th>Definition</th>
+    <th>When to Mark True</th>
+  </tr>
+  <tr>
+    <td><strong>Is Attackable</strong></td>
+    <td>Whether this shot gave the opponent an opportunity to attack</td>
+    <td>Mark true if the shot was high, slow, or short enough for the opponent to speed-up</td>
+  </tr>
+  <tr>
+    <td><strong>Is Transition Shot</strong></td>
+    <td>Whether the player was moving forward (not yet at the kitchen line) when hitting</td>
+    <td>Mark true if the player hit the ball while still in the transition zone</td>
+  </tr>
+  <tr>
+    <td><strong>Is Kitchen Shot</strong></td>
+    <td>Whether the player was standing at the non-volley zone line when hitting</td>
+    <td>Mark true if the player's feet were at or near the kitchen line</td>
+  </tr>
+</table>
+
+<hr>
+
+<h2 id="rally-tracking">4. Rally Tracking</h2>
+
+<p>Each rally is tracked with context about the game state and rally flow.</p>
+
+<h3>Game State (Auto-Captured)</h3>
+<table>
+  <tr>
+    <th>Metric</th>
+    <th>Definition</th>
+    <th>How It's Recorded</th>
+  </tr>
+  <tr>
+    <td><strong>Team 1 Score</strong></td>
+    <td>Team 1's score at the start of the rally</td>
+    <td>Automatically tracked by the system</td>
+  </tr>
+  <tr>
+    <td><strong>Team 2 Score</strong></td>
+    <td>Team 2's score at the start of the rally</td>
+    <td>Automatically tracked by the system</td>
+  </tr>
+  <tr>
+    <td><strong>Serving Team</strong></td>
+    <td>Which team is serving (1 or 2)</td>
+    <td>Automatically tracked; switches when serving team loses the rally</td>
+  </tr>
+  <tr>
+    <td><strong>Server Position</strong></td>
+    <td>Which side of the court the server is on</td>
+    <td>Select: <code>deuce</code> (right side, even scores) or <code>ad</code> (left side, odd scores)</td>
+  </tr>
+  <tr>
+    <td><strong>Is Second Server</strong></td>
+    <td>In doubles, whether this is the second server for the team</td>
+    <td>Mark true for the second server in doubles (first server at start of game is false)</td>
+  </tr>
+</table>
+
+<h3>Rally Context</h3>
+<table>
+  <tr>
+    <th>Metric</th>
+    <th>Definition</th>
+    <th>How to Record</th>
+  </tr>
+  <tr>
+    <td><strong>Is Game Point</strong></td>
+    <td>Whether the serving team can win the game on this rally</td>
+    <td>Mark true if the serving team is at 10 points (in a game to 11)</td>
+  </tr>
+  <tr>
+    <td><strong>Is Match Point</strong></td>
+    <td>Whether the serving team can win the entire match on this rally</td>
+    <td>Mark true if it's both game point and the last game needed to win the match</td>
+  </tr>
+  <tr>
+    <td><strong>Team 1 Stacking</strong></td>
+    <td>Whether Team 1 is using a stacking formation</td>
+    <td>Mark true if Team 1 is intentionally starting out of traditional positions</td>
+  </tr>
+  <tr>
+    <td><strong>Team 2 Stacking</strong></td>
+    <td>Whether Team 2 is using a stacking formation</td>
+    <td>Mark true if Team 2 is intentionally starting out of traditional positions</td>
+  </tr>
+</table>
+
+<h3>Rally Metrics (Auto-Calculated)</h3>
+<table>
+  <tr>
+    <th>Metric</th>
+    <th>Definition</th>
+    <th>How It's Recorded</th>
+  </tr>
+  <tr>
+    <td><strong>Total Shots</strong></td>
+    <td>Number of shots in the rally (including serve)</td>
+    <td>Auto-incremented as each shot is recorded</td>
+  </tr>
+  <tr>
+    <td><strong>Rally Duration (seconds)</strong></td>
+    <td>How long the rally lasted from serve to end</td>
+    <td>Auto-timed from "Start Rally" to final shot</td>
+  </tr>
+  <tr>
+    <td><strong>Rally Phase</strong></td>
+    <td>What phase of play the rally was in when it ended</td>
+    <td>System determines based on shot sequence: <code>serve_return</code>, <code>third_shot</code>, <code>transition</code>, <code>kitchen_battle</code>, or <code>firefight</code></td>
+  </tr>
+</table>
+
+<hr>
+
+<h2 id="outcomes">5. Shot & Rally Outcomes</h2>
+
+<h3>Shot Results</h3>
+<table>
+  <tr>
+    <th>Result</th>
+    <th>Definition</th>
+    <th>When to Record</th>
+  </tr>
+  <tr>
+    <td><strong>In</strong></td>
+    <td>Shot landed in bounds and play continues</td>
+    <td>Ball is live and the rally is not over</td>
+  </tr>
+  <tr>
+    <td><strong>Winner</strong></td>
+    <td>Shot ended the rally and the hitting team won the point</td>
+    <td>Ball landed in bounds but opponent couldn't return it (clean winner)</td>
+  </tr>
+  <tr>
+    <td><strong>Forced Error</strong></td>
+    <td>Opponent made an error due to the quality/difficulty of this shot</td>
+    <td>When a great shot forces the opponent into an error (tough return that they miss)</td>
+  </tr>
+  <tr>
+    <td><strong>Unforced Error</strong></td>
+    <td>Player made an error on an easy or neutral ball</td>
+    <td>When a player misses a routine shot with no pressure (self-inflicted error)</td>
+  </tr>
+  <tr>
+    <td><strong>Out</strong></td>
+    <td>Shot landed outside the court boundaries</td>
+    <td>Ball lands beyond the baseline or sidelines</td>
+  </tr>
+  <tr>
+    <td><strong>Net</strong></td>
+    <td>Shot hit the net and did not go over</td>
+    <td>Ball fails to clear the net</td>
+  </tr>
+</table>
+
+<div class="tip">
+<strong>💡 Forced vs Unforced Error:</strong> The difference is subjective but important. Ask: "Did the opponent's shot quality cause this error?" If yes, it's forced. If the player just missed an easy ball, it's unforced.
+</div>
+
+<h3>Rally Outcomes</h3>
+<table>
+  <tr>
+    <th>Outcome</th>
+    <th>Definition</th>
+    <th>When Recorded</th>
+  </tr>
+  <tr>
+    <td><strong>Ace</strong></td>
+    <td>Serve was not returned by the receiving team</td>
+    <td>When shot #1 (serve) is immediately unreturnable</td>
+  </tr>
+  <tr>
+    <td><strong>Winner</strong></td>
+    <td>Rally ended with a clean winning shot</td>
+    <td>Last shot was a winner</td>
+  </tr>
+  <tr>
+    <td><strong>Unforced Error</strong></td>
+    <td>Rally ended due to an unforced error</td>
+    <td>Last shot was out/net/unforced error</td>
+  </tr>
+  <tr>
+    <td><strong>Forced Error</strong></td>
+    <td>Rally ended due to a forced error</td>
+    <td>Last shot was a forced error</td>
+  </tr>
+  <tr>
+    <td><strong>Fault</strong></td>
+    <td>Rally ended due to a rule violation (foot fault, NVZ violation, etc.)</td>
+    <td>When a technical fault ends the rally</td>
+  </tr>
+  <tr>
+    <td><strong>Let</strong></td>
+    <td>Rally was replayed (serve hit the net and landed in, or other let condition)</td>
+    <td>When the rally must be replayed</td>
+  </tr>
+</table>
+
+<hr>
+
+<h2 id="recording-workflow">6. Recording Workflow</h2>
+
+<h3>Step-by-Step: Recording a Rally</h3>
+
+<ol>
+  <li><strong>Start Rally</strong> - Click "Start Rally" button. System captures current score, serving team, and server position.</li>
+  <li><strong>For each shot:</strong>
+    <ol type="a">
+      <li>Select which player hit the shot (Team 1 P1, Team 1 P2, Team 2 P1, or Team 2 P2)</li>
+      <li>Select hand (Forehand, Backhand, or Two-Handed)</li>
+      <li>Select shot type (Serve, Dink, Speed-Up, Reset, etc.)</li>
+      <li>Select shot result (In, Winner, Forced Error, Unforced Error, Out, or Net)</li>
+    </ol>
+  </li>
+  <li><strong>Rally Auto-Ends</strong> - When a terminal result is recorded (Winner, Error, Out, or Net), the rally ends automatically.</li>
+  <li><strong>Score Updates</strong> - The system updates the score and switches serve if needed.</li>
+  <li><strong>Repeat</strong> - Click "Start Rally" for the next point.</li>
+</ol>
+
+<h3>Quick Tips</h3>
+
+<div class="tip">
+<strong>Speed Matters:</strong> Courtside stat-tracking requires fast decision-making. Focus on these essentials first:
+<ul>
+  <li>Player who hit the shot</li>
+  <li>Shot type (serve, dink, speedup, reset are 80% of shots)</li>
+  <li>Hand (forehand/backhand)</li>
+  <li>Result (in/winner/error/out/net)</li>
+</ul>
+Advanced metrics (placement, quality, speed) can be added later via video review.
+</div>
+
+<div class="tip">
+<strong>Pause & Correct:</strong> If you make a mistake, it's okay to pause the match briefly to correct it. Accurate data beats fast data.
+</div>
+
+<div class="tip">
+<strong>Recording from Video:</strong> If recording from YouTube or a recording, you can pause/rewind. This is much easier than courtside and allows you to capture all optional metrics (placement zones, shot quality, etc.)
+</div>
+
+<hr>
+
+<h2 id="analytics">7. Derived Analytics</h2>
+
+<p>Once matches are recorded, the system automatically calculates advanced analytics.</p>
+
+<h3>Player-Level Metrics</h3>
+<table>
+  <tr>
+    <th>Metric</th>
+    <th>Definition</th>
+    <th>Formula</th>
+  </tr>
+  <tr>
+    <td><strong>Rally Win %</strong></td>
+    <td>Percentage of rallies won by this player's team</td>
+    <td>(Rallies Won / Total Rallies) × 100</td>
+  </tr>
+  <tr>
+    <td><strong>Winners</strong></td>
+    <td>Total number of winning shots hit by this player</td>
+    <td>Count of shots with result = "winner"</td>
+  </tr>
+  <tr>
+    <td><strong>Unforced Errors</strong></td>
+    <td>Total unforced errors made by this player</td>
+    <td>Count of shots with result = "unforced_error" or (out/net without pressure)</td>
+  </tr>
+  <tr>
+    <td><strong>Forced Errors</strong></td>
+    <td>Total forced errors made by this player</td>
+    <td>Count of shots with result = "forced_error"</td>
+  </tr>
+  <tr>
+    <td><strong>Impact Score</strong></td>
+    <td>Net positive contribution (winners minus unforced errors)</td>
+    <td>Winners - Unforced Errors</td>
+  </tr>
+  <tr>
+    <td><strong>Reset Success %</strong></td>
+    <td>Percentage of resets that successfully landed in bounds</td>
+    <td>(Resets In / Total Resets) × 100</td>
+  </tr>
+  <tr>
+    <td><strong>Forehand %</strong></td>
+    <td>Percentage of shots hit with forehand</td>
+    <td>(Forehand Shots / Total Shots) × 100</td>
+  </tr>
+  <tr>
+    <td><strong>Backhand %</strong></td>
+    <td>Percentage of shots hit with backhand</td>
+    <td>(Backhand Shots / Total Shots) × 100</td>
+  </tr>
+  <tr>
+    <td><strong>Aggression Index</strong></td>
+    <td>How often a player speeds up the rally</td>
+    <td>(Speed-Ups / Total Shots) × 100</td>
+  </tr>
+  <tr>
+    <td><strong>Clutch Factor</strong></td>
+    <td>Performance during game/match point situations</td>
+    <td>Rally Win % on Game/Match Point rallies vs overall Rally Win %</td>
+  </tr>
+</table>
+
+<h3>Shot-Type Breakdown</h3>
+<p>The system tracks counts and success rates for all 22 shot types per player, including:</p>
+<ul>
+  <li>Serves (total, aces, fault rate)</li>
+  <li>Returns (in %, winner rate)</li>
+  <li>Dinks (total, attackable %)</li>
+  <li>Speed-Ups (total, winner rate)</li>
+  <li>Resets (total, success rate)</li>
+  <li>Specialty Shots (Ernes, ATPs)</li>
+</ul>
+
+<h3>Rally-Level Analytics</h3>
+<table>
+  <tr>
+    <th>Metric</th>
+    <th>Definition</th>
+  </tr>
+  <tr>
+    <td><strong>Average Rally Length</strong></td>
+    <td>Average number of shots per rally</td>
+  </tr>
+  <tr>
+    <td><strong>Average Rally Duration</strong></td>
+    <td>Average time (in seconds) per rally</td>
+  </tr>
+  <tr>
+    <td><strong>Firefight Win Rate</strong></td>
+    <td>Percentage of rallies won when in a "firefight" (fast exchange) phase</td>
+  </tr>
+  <tr>
+    <td><strong>Kitchen Battle Win Rate</strong></td>
+    <td>Percentage of rallies won during dinking battles</td>
+  </tr>
+</table>
+
+<hr>
+
+<h2>Appendix: Example Rally Recording</h2>
+
+<h3>Sample Rally</h3>
+<p><strong>Score:</strong> Team 1: 5, Team 2: 4 | Serving Team: 1 | Server Position: Deuce</p>
+
+<table>
+  <tr>
+    <th>#</th>
+    <th>Player</th>
+    <th>Hand</th>
+    <th>Shot Type</th>
+    <th>Result</th>
+    <th>Notes</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>Team 1 P1</td>
+    <td>Forehand</td>
+    <td>Serve</td>
+    <td>In</td>
+    <td>Deep serve to backhand</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>Team 2 P1</td>
+    <td>Backhand</td>
+    <td>Return</td>
+    <td>In</td>
+    <td>Crosscourt return, deep</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>Team 1 P2</td>
+    <td>Forehand</td>
+    <td>Third Shot Drop</td>
+    <td>In</td>
+    <td>Soft drop to kitchen</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>Team 2 P2</td>
+    <td>Forehand</td>
+    <td>Dink</td>
+    <td>In</td>
+    <td>Dink back crosscourt</td>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td>Team 1 P1</td>
+    <td>Backhand</td>
+    <td>Dink</td>
+    <td>In</td>
+    <td>Dink to middle</td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td>Team 2 P1</td>
+    <td>Forehand</td>
+    <td>Speed-Up</td>
+    <td>In</td>
+    <td>Attacked the middle dink</td>
+  </tr>
+  <tr>
+    <td>7</td>
+    <td>Team 1 P2</td>
+    <td>Backhand</td>
+    <td>Reset</td>
+    <td>In</td>
+    <td>Absorbed the pace, dropped it back soft</td>
+  </tr>
+  <tr>
+    <td>8</td>
+    <td>Team 2 P2</td>
+    <td>Forehand</td>
+    <td>Dink</td>
+    <td>In</td>
+    <td>Back to dinking</td>
+  </tr>
+  <tr>
+    <td>9</td>
+    <td>Team 1 P1</td>
+    <td>Forehand</td>
+    <td>Flick</td>
+    <td>Winner</td>
+    <td>Quick wrist flick, opponent didn't react in time</td>
+  </tr>
+</table>
+
+<p><strong>Rally Outcome:</strong> Winner (Team 1) | Total Shots: 9 | Duration: 14.2 seconds | Phase: Kitchen Battle</p>
+
+<p><strong>Updated Score:</strong> Team 1: 6, Team 2: 4</p>
+
+<hr>
+
+<h2>Questions?</h2>
+
+<p>For questions about this guide or the Pickleball Stats Tracker system, contact the developer or refer to the README at the GitHub repo.</p>
+
+<p><strong>Happy tracking! 🏓</strong></p>
+
+</body>
+</html>
