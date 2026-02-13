@@ -68,7 +68,7 @@ export default function Home() {
         format: 'singles_m',
         team1_player1_name: 'Player 1',
         team2_player1_name: 'Player 2',
-      })
+      } as any)
       .select()
       .single()
 
@@ -77,8 +77,8 @@ export default function Home() {
       return
     }
 
-    setMatchId(data.id)
-    await createGame(data.id)
+    setMatchId((data as any).id)
+    await createGame((data as any).id)
   }
 
   const createGame = async (mId: string) => {
@@ -89,7 +89,7 @@ export default function Home() {
         game_number: gameNumber,
         starting_server: 1,
         starting_side: 'deuce',
-      })
+      } as any)
       .select()
       .single()
 
@@ -98,7 +98,7 @@ export default function Home() {
       return
     }
 
-    setGameId(data.id)
+    setGameId((data as any).id)
   }
 
   const startRally = async () => {
@@ -115,7 +115,7 @@ export default function Home() {
         server_position: serverPosition,
         rally_winner: 1, // Will update when rally ends
         rally_outcome: 'winner', // Will update when rally ends
-      })
+      } as any)
       .select()
       .single()
 
@@ -124,7 +124,7 @@ export default function Home() {
       return
     }
 
-    setRallyId(data.id)
+    setRallyId((data as any).id)
     setRallyStartTime(Date.now())
     setShotNumber(1)
     setRallyShots([])
@@ -145,7 +145,7 @@ export default function Home() {
       shot_result: result,
     }
 
-    const { error } = await supabase.from('shots').insert(shot)
+    const { error } = await supabase.from('shots').insert(shot as any)
 
     if (error) {
       console.error('Error recording shot:', error)
@@ -196,7 +196,7 @@ export default function Home() {
         rally_duration_seconds: rallyDuration,
         ending_shot_type: currentShotType,
         ending_player: currentPlayer,
-      })
+      } as any)
       .eq('id', rallyId)
 
     // Update score
